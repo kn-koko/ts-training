@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>vite-project</title>
+</head>
+
+<body>
+  <h1 id="title">簡易計算機</h1>
+
+  <input id="firstinput" type="number" placeholder="数値1">
+  <select id="operator">
+    <option value="+">+</option>
+    <option value="-">-</option>
+    <option value="*">x</option>
+    <option value="/">÷</option>
+  </select>
+  <input id="secondinput" type="number" placeholder="数値2">
+  <button id="calculate">計算</button>
+
+  <h2>
+    結果:
+    <span id="result">?</span>
+  </h2>
+  <script type="module" src="src/main.ts"></script>
+</body>
+
+</html>
