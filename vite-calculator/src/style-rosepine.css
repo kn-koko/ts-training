@@ -1,0 +1,224 @@
+:root {
+  /* Rosé Pine Dawn */
+  --text: #575279;
+  --text-h: #2a273f;
+
+  --bg: #fff;
+  --panel: #fffaf3;
+  --surface: #f4ede8;
+  --overlay: #f2e9e1;
+
+  --border: #dfdad9;
+  --border-strong: #cecacd;
+
+  --muted: #9893a5;
+  --subtle: #797593;
+
+  --iris: #907aa9;
+  --gold: #ea9d34;
+  --love: #b4637a;
+  --foam: #56949f;
+  --pine: #286983;
+  --rose: #d7827e;
+
+  --accent: var(--iris);
+  --accent-bg: rgba(144, 122, 169, 0.14);
+  --accent-border: rgba(144, 122, 169, 0.38);
+
+  --op-bg: rgba(234, 157, 52, 0.10);
+  --op-border: rgba(234, 157, 52, 0.30);
+  --op-text: #8c5e16;
+
+  --danger-bg: rgba(180, 99, 122, 0.12);
+  --danger-border: rgba(180, 99, 122, 0.28);
+  --danger-text: var(--love);
+
+  --eq-bg: linear-gradient(135deg, #907aa9 0%, #56949f 100%);
+  --eq-text: #fffaf3;
+
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  --border-radius: 8px;
+  --button-radius: 4px;
+
+  font: 18px/145% var(--sans);
+  letter-spacing: 0.18px;
+  color-scheme: light dark;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  @media (max-width: 1024px) {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Rosé Pine Moon */
+    --text: #e0def4;
+    --text-h: #f6f2ff;
+
+    --bg: #232136;
+    --panel: #2a273f;
+    --surface: #393552;
+    --overlay: #44415a;
+
+    --border: #44415a;
+    --border-strong: #56526e;
+
+    --muted: #6e6a86;
+    --subtle: #908caa;
+
+    --iris: #c4a7e7;
+    --gold: #f6c177;
+    --love: #eb6f92;
+    --foam: #9ccfd8;
+    --pine: #3e8fb0;
+    --rose: #ea9a97;
+
+    --accent: var(--iris);
+    --accent-bg: rgba(196, 167, 231, 0.16);
+    --accent-border: rgba(196, 167, 231, 0.38);
+
+    --op-bg: rgba(246, 193, 119, 0.10);
+    --op-border: rgba(246, 193, 119, 0.24);
+    --op-text: var(--gold);
+
+    --danger-bg: rgba(235, 111, 146, 0.14);
+    --danger-border: rgba(235, 111, 146, 0.28);
+    --danger-text: var(--love);
+
+    --eq-bg: linear-gradient(135deg, #c4a7e7 0%, #9ccfd8 100%);
+    --eq-text: #232136;
+  }
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: var(--bg);
+}
+
+#app {
+  width: min(360px, calc(100vw - 32px));
+  margin: 0 auto;
+  padding: 20px;
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: calc(var(--border-radius) + 4px);
+}
+
+#display {
+  padding: 14px 16px;
+
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+
+  background: linear-gradient(180deg, var(--surface), var(--overlay));
+  border: 1px solid var(--border);
+  border-radius: var(--border-radius);
+
+  color: var(--text-h);
+  font-family: var(--mono);
+  font-size: 2rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+#button-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+button {
+  appearance: none;
+  border: 1px solid transparent;
+  min-width: 56px;
+  min-height: 56px;
+  border-radius: var(--button-radius);
+
+  font: inherit;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+
+  transition:
+    transform 140ms ease,
+    background-color 140ms ease,
+    color 140ms ease,
+    border-color 140ms ease,
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.num-btn {
+  background: color-mix(in srgb, var(--overlay) 72%, white 28%);
+  border-color: color-mix(in srgb, var(--iris) 24%, var(--border) 76%);
+  color: var(--iris);
+}
+
+.num-btn:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+  color: var(--text-h);
+}
+
+.operator-btn {
+  background: var(--op-bg);
+  border-color: var(--op-border);
+  color: var(--op-text);
+  font-weight: 600;
+}
+
+.operator-btn:hover {
+  background: color-mix(in srgb, var(--gold) 18%, var(--panel) 82%);
+  color: var(--text-h);
+}
+
+button[data-action="clear"] {
+  background: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+
+button[data-action="clear"]:hover {
+  background: color-mix(in srgb, var(--love) 18%, var(--panel) 82%);
+  color: var(--text-h);
+}
+
+.submit-btn {
+  width: 100%;
+  min-height: 60px;
+  background: var(--eq-bg);
+  border: none;
+  color: var(--eq-text);
+  border-radius: var(--button-radius);
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.submit-btn:hover {
+  filter: brightness(1.04);
+}
