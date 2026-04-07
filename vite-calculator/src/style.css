@@ -4,8 +4,8 @@
   --display-bg: #222;
   --text: #111;
   --display-text: #fff;
-  --num-bg: #d3d3d3;
-  --num-bg-hover: #c0c0c0;
+  --input-bg: #d3d3d3;
+  --input-bg-hover: #c0c0c0;
   --operator-bg: #f2a311;
   --operator-bg-hover: #e59400;
   --submit-bg: #38c86c;
@@ -74,13 +74,13 @@ button {
   cursor: pointer;
 }
 
-.num-btn {
-  background: var(--num-bg);
+.input-btn {
+  background: var(--input-bg);
   color: var(--text);
 }
 
-.num-btn:hover {
-  background: var(--num-bg-hover);
+.input-btn:hover {
+  background: var(--input-bg-hover);
 }
 
 .operator-btn {

@@ -173,13 +173,13 @@ button:active {
   transform: translateY(0);
 }
 
-.num-btn {
+.input-btn {
   background: color-mix(in srgb, var(--overlay) 72%, white 28%);
   border-color: color-mix(in srgb, var(--iris) 24%, var(--border) 76%);
   color: var(--iris);
 }
 
-.num-btn:hover {
+.input-btn:hover {
   background: var(--accent-bg);
   border-color: var(--accent-border);
   color: var(--text-h);
